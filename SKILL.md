@@ -1,9 +1,19 @@
 ---
 name: christmas-tree
-description: 生成可离线打开的交互式 3D 圣诞树网页、个性化圣诞贺卡或动态圣诞祝福。Use for interactive Christmas tree HTML with rotating branches, ornaments, snow, photo ornaments, music, touch gestures and gifts.
+description: 当用户输入「生成圣诞树」「打开圣诞树」「给我一棵圣诞树」时直接使用，自动在本机浏览器展示。生成可离线打开的交互式 3D 圣诞树网页、个性化圣诞贺卡或动态圣诞祝福。Use for interactive Christmas tree HTML with rotating branches, ornaments, snow, photo ornaments, music, touch gestures and gifts.
 ---
 
 # 生成 3D 圣诞树
+
+## 直接触发
+
+用户说「生成圣诞树」「给我一棵圣诞树」「打开圣诞树」或仅调用本技能时，直接执行，无需用户提供参数或运行命令。
+
+- 无定制要求时，将技能目录内的 examples/tree.html 复制到当前工作区，命名为 christmas-tree.html。已有同名文件时使用新的编号，保留旧文件。立即用系统默认浏览器打开副本，交付可点击的绝对路径后结束。此路径不需要 Python。
+- Windows 使用 Start-Process -FilePath 加副本的绝对路径，macOS 使用 open，Linux 桌面使用 xdg-open。需要桌面权限时按宿主要求申请。用户要求不打开时跳过。无法打开浏览器时说明原因并提供文件链接。
+- 有自定义标题、照片、祝福、主题或音乐等要求时走下方生成器流程。生成器会自行打开浏览器，避免重复打开。
+
+## 定制生成
 
 从用户描述提取标题、祝福语、配色和动效。未指定时使用经典红金、飘雪和自动旋转。保留用户提供的祝福原文。
 
@@ -37,5 +47,6 @@ python scripts/generate.py card.html --photo "合影.jpg" --photo "雪景.png" -
 
 ## 自动预览
 
-每次交付成品时使用生成器默认行为，写入成功后自动在系统浏览器打开 HTML。需要桌面权限时通过工具申请。测试、中间产物或用户明确要求不打开时才使用 --no-open。若浏览器启动失败，提供本地文件链接。浏览器可能限制有声播放，保留音乐按钮。
+定制交付时使用生成器默认行为，写入成功后自动在系统浏览器打开 HTML。需要桌面权限时通过工具申请。测试、中间产物或用户明确要求不打开时才使用 --no-open。若浏览器启动失败，提供本地文件链接。浏览器可能限制有声播放，保留音乐按钮。
 页面可用「定制」修改主题、标题和祝福语，用「照片」替换挂件。网页修改仅当次有效。
+

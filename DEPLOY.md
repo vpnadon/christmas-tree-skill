@@ -1,4 +1,17 @@
-# 圣诞树技能安装与部署
+# 在 Codex 安装并使用
+
+在本机 Codex 输入框粘贴整行并发送。
+
+```text
+$skill-installer 请从 https://github.com/vpnadon/christmas-tree-skill 安装仓库根目录的技能，路径为 .，安装名为 christmas-tree（--path . --name christmas-tree）。
+```
+
+安装完成后，下一条消息只需输入 **生成圣诞树**。默认会打开本机浏览器。若未识别，重启 Codex 并输入 `$christmas-tree 生成圣诞树`。若出现安装或浏览器权限提示，请按需授权。仅访问 GitHub 网页不会自动安装。
+
+以下为手动安装和开发部署说明。已经通过对话安装的用户无需重复安装。
+
+
+## 手动安装与部署
 
 | 目标 | 选择 |
 | --- | --- |
@@ -97,3 +110,4 @@ python -m venv .venv
 ```
 
 测试读取 examples/tree.html，正常时会打印 1280 OK 和 390 OK。修改模板后先确认示例没有个人素材，再运行 `python scripts/generate.py examples/tree.html --no-open --force` 重新生成默认示例。
+
